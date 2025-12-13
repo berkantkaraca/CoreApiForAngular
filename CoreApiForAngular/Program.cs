@@ -16,6 +16,8 @@ namespace CoreApiForAngular
             builder.Services.AddDbContext<MyContext>(options =>
                 options.UseSqlServer(builder.Configuration.GetConnectionString("MyConnection")));
 
+            builder.Services.AddCors(); //Cross-Origin Resource server policy açar
+
             var app = builder.Build();
 
             if (app.Environment.IsDevelopment())
@@ -26,6 +28,7 @@ namespace CoreApiForAngular
 
             app.UseAuthorization();
 
+            app.UseCors(x => x.AllowAnyHeader().AllowAnyMethod().WithOrigins("http://localhost:4200"));
 
             app.MapControllers();
 
