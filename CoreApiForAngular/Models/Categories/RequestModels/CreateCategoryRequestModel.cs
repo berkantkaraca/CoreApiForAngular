@@ -1,6 +1,6 @@
 ﻿namespace CoreApiForAngular.Models.Categories.RequestModels
 {
-    public class CreatCategoryRequestModel
+    public class CreateCategoryRequestModel
     {
         public string CategoryName { get; set; }
         public string Description { get; set; }

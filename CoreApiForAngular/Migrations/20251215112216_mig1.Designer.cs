@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace CoreApiForAngular.Migrations
 {
     [DbContext(typeof(MyContext))]
-    [Migration("20251212082917_mig1")]
+    [Migration("20251215112216_mig1")]
     partial class mig1
     {
         /// <inheritdoc />
@@ -21,6 +21,9 @@ namespace CoreApiForAngular.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .HasAnnotation("ProductVersion", "8.0.0")
+                .HasAnnotation("Proxies:ChangeTracking", false)
+                .HasAnnotation("Proxies:CheckEquality", false)
+                .HasAnnotation("Proxies:LazyLoading", true)
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -62,7 +65,7 @@ namespace CoreApiForAngular.Migrations
                         {
                             Id = 1,
                             CategoryName = "Electronics",
-                            CreatedDate = new DateTime(2025, 12, 12, 8, 29, 17, 141, DateTimeKind.Utc).AddTicks(3582),
+                            CreatedDate = new DateTime(2025, 12, 15, 11, 22, 16, 357, DateTimeKind.Utc).AddTicks(2597),
                             Description = "Electronic items and gadgets",
                             Status = 1
                         },
@@ -70,7 +73,7 @@ namespace CoreApiForAngular.Migrations
                         {
                             Id = 2,
                             CategoryName = "Books",
-                            CreatedDate = new DateTime(2025, 12, 12, 8, 29, 17, 141, DateTimeKind.Utc).AddTicks(3589),
+                            CreatedDate = new DateTime(2025, 12, 15, 11, 22, 16, 357, DateTimeKind.Utc).AddTicks(2600),
                             Description = "Various kinds of books",
                             Status = 1
                         },
@@ -78,10 +81,61 @@ namespace CoreApiForAngular.Migrations
                         {
                             Id = 3,
                             CategoryName = "Clothing",
-                            CreatedDate = new DateTime(2025, 12, 12, 8, 29, 17, 141, DateTimeKind.Utc).AddTicks(3590),
+                            CreatedDate = new DateTime(2025, 12, 15, 11, 22, 16, 357, DateTimeKind.Utc).AddTicks(2602),
                             Description = "Apparel and garments",
                             Status = 1
                         });
+                });
+
+            modelBuilder.Entity("CoreApiForAngular.Models.Entities.Product", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("CategoryId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("DeletedDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ProductName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("UnitPrice")
+                        .HasColumnType("money");
+
+                    b.Property<DateTime?>("UpdatedDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CategoryId");
+
+                    b.ToTable("Products");
+                });
+
+            modelBuilder.Entity("CoreApiForAngular.Models.Entities.Product", b =>
+                {
+                    b.HasOne("CoreApiForAngular.Models.Entities.Category", "Category")
+                        .WithMany("Products")
+                        .HasForeignKey("CategoryId");
+
+                    b.Navigation("Category");
+                });
+
+            modelBuilder.Entity("CoreApiForAngular.Models.Entities.Category", b =>
+                {
+                    b.Navigation("Products");
                 });
 #pragma warning restore 612, 618
         }

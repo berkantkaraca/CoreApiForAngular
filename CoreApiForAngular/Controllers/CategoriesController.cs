@@ -56,7 +56,7 @@ namespace CoreApiForAngular.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> CreateCategory(CreatCategoryRequestModel model)
+        public async Task<IActionResult> CreateCategory(CreateCategoryRequestModel model)
         {
             Category category = new Category
             {
